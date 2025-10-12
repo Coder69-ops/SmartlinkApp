@@ -63,7 +63,9 @@ export default function CreatePage() {
       setCheckingAlias(false);
       return;
     }
-    setCheckingAlias(true);
+  // clear previous availability so UI doesn't show stale state while we debounce
+  setAliasAvailable(null);
+  setCheckingAlias(true);
     t = setTimeout(async () => {
       try {
         const res = await fetch(`/api/links/${encodeURIComponent(alias)}`);
@@ -71,13 +73,11 @@ export default function CreatePage() {
           // 404 means not found => available
           setAliasAvailable(true);
         } else {
-          const data = await res.json().catch(() => ({}));
-          // If link exists but is not active, consider available
-          if (data?.status && data.status !== 'active') {
-            setAliasAvailable(true);
-          } else {
-            setAliasAvailable(false);
-          }
+          const data = await res.json().catch(() => null);
+          // Conservative rule: only mark as taken if server explicitly reports status === 'active'
+          const isActive = data && (data.status === 'active');
+          if (process.env.NODE_ENV === 'development') console.debug('alias-check', alias, 'res', res.status, 'data', data, 'isActive', isActive);
+          setAliasAvailable(!isActive);
         }
       } catch (e) {
         setAliasAvailable(null);
