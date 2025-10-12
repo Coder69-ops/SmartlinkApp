@@ -231,6 +231,8 @@ export default function RootLayout({
             })
           }}
         />
+  {/* Google AdSense: async client script - set NEXT_PUBLIC_ADSENSE_CLIENT in env to override */}
+  <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT || 'ca-pub-6259536428730275'}`} crossOrigin="anonymous"></script>
         
         {/* WebSite Structured Data for Search Box */}
         <script
