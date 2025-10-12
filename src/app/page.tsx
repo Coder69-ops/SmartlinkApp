@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLocalization } from '@/components/LocalizationProvider';
 import Navigation from '@/components/Navigation';
 import SEOHead from '@/components/SEOHead';
+import CreateBox from '@/components/CreateBox';
 import { SocialLinks } from '@/components/SocialLinks';
 import { Icon } from '@/components/ui';
 import { 
@@ -17,73 +18,7 @@ import {
 
 export default function Home() {
   const { t, theme, region, device } = useLocalization();
-  const [target, setTarget] = useState('');
-  const [link, setLink] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [suggested, setSuggested] = useState<string[]>([]);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-    setLink(null);
-    setShowSuccess(false);
-
-    try {
-      const res = await fetch('/api/links', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ target }),
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({ error: 'Something went wrong' }));
-        throw new Error(errorData.error || 'Something went wrong');
-      }
-
-      const newLink = await res.json();
-      setLink(newLink);
-      setShowSuccess(true);
-      
-      // Set suggested expansions from the response
-      if (newLink.suggestedExpansions) {
-        setSuggested(newLink.suggestedExpansions);
-      }
-      
-      // Trigger confetti effect (use simple dot for performance)
-      setTimeout(() => {
-        const confetti = document.createElement('div');
-        confetti.className = 'fixed top-1/2 left-1/2 w-6 h-6 bg-yellow-400 rounded-full animate-confetti pointer-events-none z-50';
-        document.body.appendChild(confetti);
-        setTimeout(() => confetti.remove(), 600);
-      }, 200);
-
-      // Clear the input
-      setTarget('');
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Something went wrong';
-      setError(message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const copyToClipboard = async () => {
-    if (link) {
-      try {
-        await navigator.clipboard.writeText(`${window.location.origin}/r/${link.slug}`);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      } catch (err) {
-        console.error('Failed to copy:', err);
-      }
-    }
-  };
+  // The homepage now uses the reusable CreateBox component for creation UI.
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
@@ -185,153 +120,42 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Link Creation Form */}
-            <div className="max-w-3xl mx-auto">
-              <div className="relative group">
-                {/* Glow effect */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl blur-2xl opacity-20 group-hover:opacity-30 transition duration-1000"></div>
-                
-                <div className="relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-3xl p-8 md:p-12 shadow-2xl border border-gray-200/50 dark:border-gray-700/50">
-                  <div className="text-center mb-8">
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
-                      Create Your Smart Link
-                    </h2>
-                    <p className="text-gray-600 dark:text-gray-300 text-lg">
-                      Enter any URL and watch the magic happen
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="relative">
-                      <label htmlFor="url" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
-                        <Icon name="Link" size={16} className="inline-block mr-2 align-middle text-gray-600 dark:text-gray-300" aria-label="paste" />
-                        Paste your URL here
-                      </label>
-                      <div className="relative group">
-                        <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl opacity-0 group-focus-within:opacity-20 blur transition duration-300"></div>
-                        <input
-                          id="url"
-                          type="url"
-                          required
-                          value={target}
-                          onChange={(e) => setTarget(e.target.value)}
-                          className="relative w-full px-6 py-5 text-lg border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-4 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 focus:border-blue-500 dark:focus:border-blue-400 transition-all duration-200 bg-white dark:bg-gray-700 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500"
-                          placeholder="https://example.com"
-                          disabled={loading}
-                        />
-                        {target && !loading && (
-                          <div className="absolute right-5 top-1/2 transform -translate-y-1/2">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                              <span className="text-xs text-green-600 dark:text-green-400 font-medium">Ready</span>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="group relative w-full py-5 px-8 rounded-2xl font-bold text-lg text-white bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-[1.02] hover:shadow-2xl overflow-hidden"
-                    >
-                      <span className="relative z-10 flex items-center justify-center gap-3">
-                        {loading ? (
-                          <>
-                            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                            <span>Creating Magic...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Icon name="Star" size={18} className="text-yellow-400" decorative aria-hidden />
-                            <span>Create Smart Link</span>
-                            <span className="text-xl group-hover:translate-x-1 transition-transform">→</span>
-                          </>
-                        )}
-                      </span>
-                      
-                      {/* Animated gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                    </button>
-                  </form>
-
-                {/* Error State */}
-                {error && (
-                  <div className="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl animate-slide-up">
-                    <div className="flex items-center space-x-2">
-                      <Icon name="AlertTriangle" size={18} className="text-red-500" aria-label="warning" />
-                      <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Success State */}
-                {link && showSuccess && (
-                  <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-2xl border border-green-200 dark:border-green-800 animate-slide-up">
-                    <div className="text-center mb-4">
-                      <div className="text-4xl mb-2"><Icon name="Check" size={28} aria-label="celebrate" /></div>
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                        Your Smart Link is Ready!
-                      </h3>
-                    </div>
-
-                    <div className="bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm rounded-2xl p-4 mb-6">
-                      <div className="flex items-center justify-between">
-                        <div className="flex-1 mr-4">
-                          <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Your smart link:</p>
-                          <div className="font-mono text-blue-600 dark:text-blue-400 font-semibold break-all">
-                            {`${window.location.origin}/r/${link.slug}`}
-                          </div>
-                        </div>
-                        <button
-                          onClick={copyToClipboard}
-                          className={`px-4 py-2 rounded-xl font-medium transition-all duration-200 ${
-                            copied 
-                              ? 'bg-green-500 text-white' 
-                              : 'bg-blue-500 hover:bg-blue-600 text-white hover:scale-105'
-                          }`}
-                        >
-                          {copied ? (<><Icon name="Check" size={14} className="inline-block mr-2" aria-hidden />Copied!</>) : (<><Icon name="Copy" size={14} className="inline-block mr-2" aria-hidden />Copy</>)}
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Suggested Expansions */}
-                    {suggested.length > 0 && (
-                      <div className="mb-6">
-                        <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3"><Icon name="Zap" size={16} className="inline-block mr-2" aria-hidden />AI Suggested Features:</p>
-                        <div className="flex flex-wrap gap-2">
-                          {suggested.map((key) => (
-                            <span 
-                              key={key} 
-                              className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 hover:scale-105 transition-transform cursor-pointer"
-                            >
-                              <Icon name="Star" size={14} className="inline-block mr-2" decorative aria-hidden /> {key.replace('-', ' ')}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Quick Actions */}
-                    <div className="flex flex-wrap gap-3">
-                      <Link 
-                        href={`/r/${link.slug}`}
-                        target="_blank"
-                        className="flex-1 min-w-0 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-medium text-center transition-colors hover:scale-105 transform duration-200"
-                      >
-                        <Icon name="Link" size={14} className="inline-block mr-2" aria-hidden />Test Link
-                      </Link>
-                      <Link 
-                        href={`/dashboard`}
-                        className="flex-1 min-w-0 px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-medium text-center transition-colors hover:scale-105 transform duration-200"
-                      >
-                        <Icon name="BarChart3" size={14} className="inline-block mr-2" aria-hidden />View Analytics
-                      </Link>
-                    </div>
-                  </div>
-                )}
+            {/* Link Creation Form (reused component) */}
+            {/* SEO / Mini-hero above the CreateBox */}
+            <div className="max-w-3xl mx-auto mb-6 text-center">
+              <section aria-label="Quick create description" className="mb-4">
+                <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-2">Create better links — fast</h2>
+                <p className="text-gray-300 max-w-3xl mx-auto mb-3">Generate short, trackable smart links with QR codes, custom aliases, and built-in analytics. Fast to create, easy to share — perfect for social, marketing, and campaigns.</p>
+                <div className="flex items-center justify-center gap-3 flex-wrap">
+                  <span className="px-4 py-2 rounded-full bg-gradient-to-r from-indigo-700 to-indigo-600 text-white text-sm inline-flex items-center gap-2 shadow-sm">AI-powered rules</span>
+                  <span className="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white text-sm inline-flex items-center gap-2 shadow-sm">Real-time analytics</span>
+                  <span className="px-4 py-2 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 text-white text-sm inline-flex items-center gap-2 shadow-sm">QR codes & share</span>
                 </div>
+              </section>
+
+              {/* JSON-LD structured data for homepage create box */}
+              <script
+                type="application/ld+json"
+                // eslint-disable-next-line react/no-danger
+                dangerouslySetInnerHTML={{ __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "WebPage",
+                  "name": "Universal Link - Create Smart Links",
+                  "description": "Quickly create trackable smart links with custom aliases, QR codes, and analytics.",
+                  "url": typeof window !== 'undefined' ? window.location.href : 'https://your-domain.example/',
+                  "potentialAction": {
+                    "@type": "CreateAction",
+                    "name": "Create Smart Link",
+                    "target": {
+                      "@type": "EntryPoint",
+                      "urlTemplate": typeof window !== 'undefined' ? window.location.href : 'https://your-domain.example/'
+                    }
+                  }
+                }) }}
+              />
+
+              <div>
+                <CreateBox compact />
               </div>
             </div>
 
