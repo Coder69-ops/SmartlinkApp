@@ -4,13 +4,14 @@ import connectDB from '@/lib/db';
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  context: { params: Promise<{ slug: string }> }
 ) {
   try {
     await connectDB();
 
     const body = await request.json();
     const { slug: newSlug, target, status, meta } = body;
+    const params = await context.params;
 
     // Find the link by ID (params.slug is actually the ID in this case)
     const link = await Link.findById(params.slug);
@@ -71,10 +72,11 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  context: { params: Promise<{ slug: string }> }
 ) {
   try {
     await connectDB();
+    const params = await context.params;
 
     const link = await Link.findByIdAndDelete(params.slug);
 

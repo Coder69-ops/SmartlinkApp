@@ -1,8 +1,13 @@
 // src/app/api/feedback/route.ts
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
-import { Feedback, Link } from '@/models';
+import { Link } from '@/models';
+import FeedbackModel, { type IFeedback } from '@/models/Feedback';
 import { checkRateLimit } from '@/lib/analytics';
+import type { Model } from 'mongoose';
+
+// Type assertion to help TypeScript understand FeedbackModel is a Mongoose model
+const Feedback = FeedbackModel as Model<IFeedback>;
 
 export async function POST(req: Request) {
   await dbConnect();

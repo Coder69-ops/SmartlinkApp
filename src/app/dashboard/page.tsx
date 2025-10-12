@@ -407,23 +407,23 @@ export default function Dashboard() {
               </div>
             ) : filteredLinks.length > 0 ? (
               <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
-                {filteredLinks.map((linkData) => (
-                  <SmartLinkCard 
-                    key={linkData._id} 
-                    link={linkData}
-                    isSelected={selectedLink?._id === linkData._id}
-                    onSelect={setSelectedLink}
-                    onUpdateExpansions={(linkId, expansions) => {
-                      // Update the link expansions
-                      setLinks(links.map(l => 
-                        l._id === linkId ? { ...l, expansions } : l
-                      ));
-                    }}
-                    onUpdate={handleUpdateLink}
-                    sparklineData={linkData.sparklineData}
-                    className={viewMode === 'list' ? 'flex-row' : ''}
-                  />
-                ))}
+                  {filteredLinks.map((linkData) => (
+                    <SmartLinkCard 
+                      key={linkData._id} 
+                      link={linkData}
+                      isSelected={selectedLink?._id === linkData._id}
+                      onSelect={setSelectedLink}
+                      onUpdateExpansions={(linkId, expansions) => {
+                        // Update the link expansions
+                        setLinks(links.map(l => 
+                          l._id === linkId ? { ...l, expansions } : l
+                        ));
+                      }}
+                      onUpdate={handleUpdateLink}
+                      sparklineData={linkData.sparklineData}
+                      className={viewMode === 'list' ? 'flex-row' : ''}
+                    />
+                  ))}
               </div>
             ) : (
               <div className="text-center py-12">

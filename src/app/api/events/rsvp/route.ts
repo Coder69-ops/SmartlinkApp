@@ -1,8 +1,15 @@
 // src/app/api/events/rsvp/route.ts
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
-import { Event, RSVP, Link } from '@/models';
+import { Link } from '@/models';
+import EventModel, { type IEvent } from '@/models/Event';
+import RSVPModel, { type IRSVP } from '@/models/RSVP';
 import { checkRateLimit } from '@/lib/analytics';
+import type { Model } from 'mongoose';
+
+// Type assertions to help TypeScript understand these are Mongoose models
+const Event = EventModel as Model<IEvent>;
+const RSVP = RSVPModel as Model<IRSVP>;
 
 export async function POST(req: Request) {
   await dbConnect();

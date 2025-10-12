@@ -131,7 +131,7 @@ class MockStorage {
     const link: MockLink = {
       _id: nanoid(),
       slug: linkData.slug || nanoid(7),
-      targetType: linkData.targetType || 'url',
+      targetType: (linkData.targetType as any) || 'url',
       target: linkData.target || '',
       meta: linkData.meta || {},
       qr: linkData.qr || {},
@@ -164,7 +164,7 @@ class MockStorage {
       ...link,
       ...updates,
       updatedAt: new Date().toISOString()
-    };
+    } as MockLink;
     this.saveData();
     return this.data.links[index];
   }
