@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Icon } from '@/components/ui';
 import Link from 'next/link';
 import SEOHead from '@/components/SEOHead';
 
@@ -154,7 +155,7 @@ export default function AIPoweredLinkAnalyticsPage() {
           <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-24">
             <div className="text-center mb-16">
               <div className="inline-block px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-full text-sm font-medium mb-6">
-                🤖 Powered by Advanced AI & Machine Learning
+                {<Icon name='Robot' decorative />} Powered by Advanced AI & Machine Learning
               </div>
               
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
@@ -173,16 +174,18 @@ export default function AIPoweredLinkAnalyticsPage() {
                 <Link
                   href="/dashboard"
                   className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-2xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
+                  aria-label="Try AI analytics"
                 >
-                  <span className="mr-2">🚀</span>
+                  <span className="mr-2">{<Icon name='Rocket' decorative />}</span>
                   Try AI Analytics Free
                   <span className="ml-2">→</span>
                 </Link>
                 <Link
                   href="#demo"
                   className="inline-flex items-center px-8 py-4 border-2 border-purple-600 text-purple-600 dark:text-purple-400 font-semibold rounded-2xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-300"
+                  aria-label="View live demo"
                 >
-                  <span className="mr-2">📊</span>
+                  <span className="mr-2">{<Icon name='BarChart3' decorative />}</span>
                   View Live Demo
                 </Link>
               </div>
@@ -297,7 +300,7 @@ export default function AIPoweredLinkAnalyticsPage() {
             <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12">
               <div className="aspect-video bg-gradient-to-br from-white/20 to-purple-600/20 rounded-2xl flex items-center justify-center">
                 <div className="text-center text-white">
-                  <div className="text-6xl mb-4">📊</div>
+                  <div className="text-6xl mb-4">{<Icon name='BarChart3' decorative />}</div>
                   <h3 className="text-2xl font-bold mb-2">Interactive Demo</h3>
                   <p className="text-purple-100 mb-6">
                     Experience real-time AI analytics with sample data
@@ -365,7 +368,7 @@ export default function AIPoweredLinkAnalyticsPage() {
                 href="/dashboard"
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-2xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
               >
-                <span className="mr-2">🤖</span>
+                <span className="mr-2">{<Icon name='Robot' decorative />}</span>
                 Start AI Analysis
                 <span className="ml-2">→</span>
               </Link>
@@ -373,7 +376,7 @@ export default function AIPoweredLinkAnalyticsPage() {
                 href="/create"
                 className="inline-flex items-center px-8 py-4 border-2 border-purple-600 text-purple-600 dark:text-purple-400 font-semibold rounded-2xl hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-300"
               >
-                <span className="mr-2">🔗</span>
+                <span className="mr-2">{<Icon name='Link' decorative />}</span>
                 Create Smart Link
               </Link>
             </div>

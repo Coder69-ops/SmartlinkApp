@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
 import { useState, useEffect } from 'react';
+import { Icon } from './ui/Icon';
 
 interface LeaderboardEntry {
   id: string;
@@ -57,11 +58,11 @@ export default function GrowthFeatures({
   };
 
   const achievements = [
-    { id: 1, title: 'First Link', description: 'Created your first smart link', completed: true, icon: '🎯' },
-    { id: 2, title: 'Click Master', description: 'Reach 1000+ total clicks', completed: true, icon: '👆' },
-    { id: 3, title: 'Viral Sensation', description: 'Get 10+ shares in a day', completed: false, icon: '🚀' },
-    { id: 4, title: 'Team Player', description: 'Invite 5 friends to join', completed: false, icon: '👥' },
-    { id: 5, title: 'Analytics Pro', description: 'Use 5+ different expansions', completed: true, icon: '📊' },
+    { id: 1, title: 'First Link', description: 'Created your first smart link', completed: true, icon: 'Check' },
+    { id: 2, title: 'Click Master', description: 'Reach 1000+ total clicks', completed: true, icon: 'ArrowUpRight' },
+    { id: 3, title: 'Viral Sensation', description: 'Get 10+ shares in a day', completed: false, icon: 'Zap' },
+    { id: 4, title: 'Team Player', description: 'Invite 5 friends to join', completed: false, icon: 'Users' },
+    { id: 5, title: 'Analytics Pro', description: 'Use 5+ different expansions', completed: true, icon: 'BarChart3' },
   ];
 
   const copyReferralLink = () => {
@@ -71,12 +72,12 @@ export default function GrowthFeatures({
   };
 
   const shareOptions = [
-    { platform: 'whatsapp', name: 'WhatsApp', color: 'bg-green-500', icon: '📱' },
-    { platform: 'messenger', name: 'Messenger', color: 'bg-blue-500', icon: '💬' },
-    { platform: 'twitter', name: 'Twitter', color: 'bg-blue-400', icon: '🐦' },
-    { platform: 'facebook', name: 'Facebook', color: 'bg-blue-600', icon: '👥' },
-    { platform: 'linkedin', name: 'LinkedIn', color: 'bg-blue-700', icon: '💼' },
-    { platform: 'email', name: 'Email', color: 'bg-gray-600', icon: '✉️' }
+    { platform: 'whatsapp', name: 'WhatsApp', color: 'bg-green-500', icon: 'Smartphone' },
+    { platform: 'messenger', name: 'Messenger', color: 'bg-blue-500', icon: 'MessageCircle' },
+    { platform: 'twitter', name: 'Twitter', color: 'bg-blue-400', icon: 'ExternalLink' },
+    { platform: 'facebook', name: 'Facebook', color: 'bg-blue-600', icon: 'Users' },
+    { platform: 'linkedin', name: 'LinkedIn', color: 'bg-blue-700', icon: 'Users' },
+    { platform: 'email', name: 'Email', color: 'bg-gray-600', icon: 'Mail' }
   ];
 
   const renderLeaderboard = () => (
@@ -146,8 +147,8 @@ export default function GrowthFeatures({
                   flex items-center text-sm font-medium
                   ${entry.change > 0 ? 'text-green-600 dark:text-green-400' : entry.change < 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'}
                 `}>
-                  {entry.change > 0 && <span>↗</span>}
-                  {entry.change < 0 && <span>↘</span>}
+                  {entry.change > 0 && <Icon name="ArrowUpRight" size={14} aria-label="increased" />}
+                  {entry.change < 0 && <Icon name="ArrowRight" size={14} aria-label="decreased" />}
                   {entry.change !== 0 && <span>{Math.abs(entry.change)}</span>}
                 </div>
               </div>
@@ -238,7 +239,7 @@ export default function GrowthFeatures({
       {/* Rewards preview */}
       <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 p-4 rounded-xl">
         <div className="flex items-center space-x-3">
-          <div className="text-2xl">🎁</div>
+          <div className="text-2xl"><Icon name="Tag" size={20} aria-label="reward" /></div>
           <div>
             <h4 className="font-semibold text-yellow-900 dark:text-yellow-300">Unlock Premium Features</h4>
             <p className="text-sm text-yellow-700 dark:text-yellow-400">Get 5 more referrals to unlock advanced analytics and custom branding!</p>

@@ -1,0 +1,10 @@
+{
+  "replaced": [],
+  "ambiguous": [],
+  "errors": [
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\DashboardOverview.tsx",
+      "error": "Attempted to get information from a node that was removed or forgotten.\n\nNode text: \"🔗\""
+    }
+  ]
+}

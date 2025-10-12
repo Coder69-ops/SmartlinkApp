@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { Icon } from '@/components/ui';
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
@@ -31,9 +32,9 @@ export function ThemeToggle() {
         }`}
       >
         {isDark ? (
-          <span className="text-xs">🌙</span>
+          <span className="text-xs">{<Icon name='Moon' decorative />}</span>
         ) : (
-          <span className="text-xs">☀️</span>
+          <span className="text-xs">{<Icon name='Sun' decorative />}</span>
         )}
       </div>
     </button>

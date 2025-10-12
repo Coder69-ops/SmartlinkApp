@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Icon } from '@/components/ui';
 import Link from 'next/link';
 import SmartLinkCard from '@/components/SmartLinkCard';
 import FloatingNav from '@/components/FloatingNav';
@@ -443,7 +444,7 @@ export default function Dashboard() {
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white text-2xl">⚡</span>
+                <span className="text-white text-2xl">{<Icon name='Zap' decorative />}</span>
               </div>
               <h4 className="text-lg font-medium mb-2">Unlock Advanced Features</h4>
               <ul className="text-left space-y-2 mb-6">

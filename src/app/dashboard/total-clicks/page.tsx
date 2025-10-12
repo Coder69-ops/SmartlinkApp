@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Icon } from '@/components/ui';
 import { format, subDays, parseISO } from 'date-fns';
 import {
   LineChart,
@@ -228,9 +229,7 @@ export default function TotalClicksPage() {
             
             <div className="relative p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg">
-                  👆
-                </div>
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg">{<Icon name='Hand' decorative />}</div>
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
                   ↑ 15.3%
                 </span>
@@ -256,9 +255,7 @@ export default function TotalClicksPage() {
             
             <div className="relative p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-purple-500 to-purple-600 shadow-lg">
-                  👥
-                </div>
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-purple-500 to-purple-600 shadow-lg">{<Icon name='Users' decorative />}</div>
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
                   ↑ 12.8%
                 </span>
@@ -284,9 +281,7 @@ export default function TotalClicksPage() {
             
             <div className="relative p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-green-500 to-green-600 shadow-lg">
-                  📈
-                </div>
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-green-500 to-green-600 shadow-lg">{<Icon name='TrendingUp' decorative />}</div>
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
                   ↑ 5.2%
                 </span>
@@ -303,9 +298,7 @@ export default function TotalClicksPage() {
             
             <div className="relative p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-orange-500 to-orange-600 shadow-lg">
-                  🔗
-                </div>
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-orange-500 to-orange-600 shadow-lg">{<Icon name='Link' decorative />}</div>
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
                   ↑ 2
                 </span>
@@ -543,7 +536,7 @@ export default function TotalClicksPage() {
             
             <div className="relative p-6">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
-                🏆 Top Performing Links
+                {<Icon name='Trophy' decorative />} Top Performing Links
               </h3>
               <div className="space-y-4">
                 {data.topLinks.map((link, index) => (
@@ -597,7 +590,7 @@ export default function TotalClicksPage() {
             
             <div className="relative p-6">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
-                ⚡ Recent Activity
+                {<Icon name='Zap' decorative />} Recent Activity
               </h3>
               <div className="space-y-3 max-h-[400px] overflow-y-auto">
                 {data.recentClicks.map((click, index) => (

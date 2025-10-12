@@ -4,7 +4,9 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLocalization } from '@/components/LocalizationProvider';
 import Navigation from '@/components/Navigation';
+import SEOHead from '@/components/SEOHead';
 import { SocialLinks } from '@/components/SocialLinks';
+import { Icon } from '@/components/ui';
 import { 
   ResponsiveText, 
   ResponsiveButton, 
@@ -53,11 +55,10 @@ export default function Home() {
         setSuggested(newLink.suggestedExpansions);
       }
       
-      // Trigger confetti effect
+      // Trigger confetti effect (use simple dot for performance)
       setTimeout(() => {
         const confetti = document.createElement('div');
-        confetti.innerHTML = '🎉';
-        confetti.className = 'fixed top-1/2 left-1/2 text-4xl animate-confetti pointer-events-none z-50';
+        confetti.className = 'fixed top-1/2 left-1/2 w-6 h-6 bg-yellow-400 rounded-full animate-confetti pointer-events-none z-50';
         document.body.appendChild(confetti);
         setTimeout(() => confetti.remove(), 600);
       }, 200);
@@ -98,9 +99,14 @@ export default function Home() {
 
       {/* Navigation */}
       <Navigation />
+      <SEOHead
+        title="AI-Powered Dynamic Link Builder - Smart Link Platform"
+        description="Create intelligent, context-aware smart links with AI-driven context detection, real-time analytics, and dynamic QR codes. Perfect for creators and teams."
+        canonical="/"
+      />
 
       {/* Main Content */}
-      <main className="relative z-10 px-6">
+  <main id="main-content" className="relative z-10 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center pt-12 pb-16">
             {/* Hero Section */}
@@ -158,19 +164,19 @@ export default function Home() {
 
               {/* Features Preview */}
               <div className="flex flex-wrap justify-center gap-3 mb-12">
-                {[
-                  { icon: '🤖', text: 'AI-Powered', gradient: 'from-blue-500 to-cyan-500' },
-                  { icon: '📊', text: 'Analytics', gradient: 'from-purple-500 to-pink-500' },
-                  { icon: '🔗', text: 'Smart Links', gradient: 'from-pink-500 to-rose-500' },
-                  { icon: '🌍', text: 'Global', gradient: 'from-green-500 to-emerald-500' },
-                  { icon: '⚡', text: 'Lightning Fast', gradient: 'from-yellow-500 to-orange-500' },
-                  { icon: '🎨', text: 'Beautiful UI', gradient: 'from-indigo-500 to-purple-500' }
+                  {[
+                  { icon: 'Zap', text: 'AI-Powered', gradient: 'from-blue-500 to-cyan-500' },
+                  { icon: 'BarChart3', text: 'Analytics', gradient: 'from-purple-500 to-pink-500' },
+                  { icon: 'Link', text: 'Smart Links', gradient: 'from-pink-500 to-rose-500' },
+                  { icon: 'Globe', text: 'Global', gradient: 'from-green-500 to-emerald-500' },
+                  { icon: 'Zap', text: 'Lightning Fast', gradient: 'from-yellow-500 to-orange-500' },
+                  { icon: 'Sparkles', text: 'Beautiful UI', gradient: 'from-indigo-500 to-purple-500' }
                 ].map((feature, index) => (
                   <div 
                     key={feature.text}
                     className={`group flex items-center space-x-2 px-5 py-2.5 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-full border border-gray-200/50 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer animate-delay-${index * 100}`}
                   >
-                    <span className="text-xl">{feature.icon}</span>
+                    <Icon name={feature.icon as any} size={18} className="text-current" aria-label={feature.text} />
                     <span className={`text-sm font-semibold bg-gradient-to-r ${feature.gradient} bg-clip-text text-transparent`}>
                       {feature.text}
                     </span>
@@ -191,14 +197,15 @@ export default function Home() {
                       Create Your Smart Link
                     </h2>
                     <p className="text-gray-600 dark:text-gray-300 text-lg">
-                      Enter any URL and watch the magic happen ✨
+                      Enter any URL and watch the magic happen
                     </p>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="relative">
                       <label htmlFor="url" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
-                        🔗 Paste your URL here
+                        <Icon name="Link" size={16} className="inline-block mr-2 align-middle text-gray-600 dark:text-gray-300" aria-label="paste" />
+                        Paste your URL here
                       </label>
                       <div className="relative group">
                         <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl opacity-0 group-focus-within:opacity-20 blur transition duration-300"></div>
@@ -236,7 +243,7 @@ export default function Home() {
                           </>
                         ) : (
                           <>
-                            <span className="text-xl">✨</span>
+                            <Icon name="Star" size={18} className="text-yellow-400" decorative aria-hidden />
                             <span>Create Smart Link</span>
                             <span className="text-xl group-hover:translate-x-1 transition-transform">→</span>
                           </>
@@ -252,7 +259,7 @@ export default function Home() {
                 {error && (
                   <div className="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl animate-slide-up">
                     <div className="flex items-center space-x-2">
-                      <span className="text-red-500">⚠️</span>
+                      <Icon name="AlertTriangle" size={18} className="text-red-500" aria-label="warning" />
                       <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
                     </div>
                   </div>
@@ -262,7 +269,7 @@ export default function Home() {
                 {link && showSuccess && (
                   <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-2xl border border-green-200 dark:border-green-800 animate-slide-up">
                     <div className="text-center mb-4">
-                      <div className="text-4xl mb-2">🎉</div>
+                      <div className="text-4xl mb-2"><Icon name="Check" size={28} aria-label="celebrate" /></div>
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                         Your Smart Link is Ready!
                       </h3>
@@ -284,7 +291,7 @@ export default function Home() {
                               : 'bg-blue-500 hover:bg-blue-600 text-white hover:scale-105'
                           }`}
                         >
-                          {copied ? '✓ Copied!' : '📋 Copy'}
+                          {copied ? (<><Icon name="Check" size={14} className="inline-block mr-2" aria-hidden />Copied!</>) : (<><Icon name="Copy" size={14} className="inline-block mr-2" aria-hidden />Copy</>)}
                         </button>
                       </div>
                     </div>
@@ -292,14 +299,14 @@ export default function Home() {
                     {/* Suggested Expansions */}
                     {suggested.length > 0 && (
                       <div className="mb-6">
-                        <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">🤖 AI Suggested Features:</p>
+                        <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3"><Icon name="Zap" size={16} className="inline-block mr-2" aria-hidden />AI Suggested Features:</p>
                         <div className="flex flex-wrap gap-2">
                           {suggested.map((key) => (
                             <span 
                               key={key} 
                               className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 hover:scale-105 transition-transform cursor-pointer"
                             >
-                              ✨ {key.replace('-', ' ')}
+                              <Icon name="Star" size={14} className="inline-block mr-2" decorative aria-hidden /> {key.replace('-', ' ')}
                             </span>
                           ))}
                         </div>
@@ -313,13 +320,13 @@ export default function Home() {
                         target="_blank"
                         className="flex-1 min-w-0 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-medium text-center transition-colors hover:scale-105 transform duration-200"
                       >
-                        🔗 Test Link
+                        <Icon name="Link" size={14} className="inline-block mr-2" aria-hidden />Test Link
                       </Link>
                       <Link 
                         href={`/dashboard`}
                         className="flex-1 min-w-0 px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-medium text-center transition-colors hover:scale-105 transform duration-200"
                       >
-                        📊 View Analytics
+                        <Icon name="BarChart3" size={14} className="inline-block mr-2" aria-hidden />View Analytics
                       </Link>
                     </div>
                   </div>
@@ -341,7 +348,7 @@ export default function Home() {
             <div className="max-w-7xl mx-auto px-6">
               <div className="text-center mb-16">
                 <div className="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-sm font-medium mb-6">
-                  🤖 AI-Powered Solutions
+                  <Icon name="Zap" size={16} className="inline-block mr-2" aria-hidden />AI-Powered Solutions
                 </div>
                 <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
                   Smart URL Tracking Tool with AI-Powered Link Analytics
@@ -365,7 +372,7 @@ export default function Home() {
                   <div className="relative">
                     <div className="flex items-center mb-6">
                       <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl mr-4 group-hover:scale-110 transition-transform">
-                        🔗
+                        <Icon name="Link" size={16} className="inline-block" aria-hidden />
                       </div>
                       <div>
                         <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
@@ -395,7 +402,7 @@ export default function Home() {
                   <div className="relative">
                     <div className="flex items-center mb-6">
                       <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center text-white text-2xl mr-4 group-hover:scale-110 transition-transform">
-                        📊
+                        <Icon name="BarChart3" size={16} className="inline-block" aria-hidden />
                       </div>
                       <div>
                         <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
@@ -423,7 +430,7 @@ export default function Home() {
                   href="/context-aware-link-management"
                   className="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 border border-gray-200/50 dark:border-gray-700/50"
                 >
-                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform">🎯</div>
+                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform"><Icon name="Target" size={28} decorative /></div>
                   <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     Context-Aware Management
                   </h4>
@@ -436,7 +443,7 @@ export default function Home() {
                   href="/qr-code-link-generator"
                   className="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 border border-gray-200/50 dark:border-gray-700/50"
                 >
-                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform">📱</div>
+                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform"><Icon name="Smartphone" size={24} decorative aria-hidden /></div>
                   <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
                     Smart QR Generator
                   </h4>
@@ -465,7 +472,7 @@ export default function Home() {
                   href="/features"
                   className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-2xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
                 >
-                  <span className="mr-2">✨</span>
+                  <Icon name="Star" size={14} className="inline-block mr-2" decorative aria-hidden />
                   Explore All Solutions
                   <span className="ml-2">→</span>
                 </Link>
@@ -558,7 +565,7 @@ export default function Home() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
                 {/* E-commerce Success */}
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-                  <div className="text-4xl mb-4">🛒</div>
+                  <div className="text-4xl mb-4">{<Icon name='ShoppingCart' decorative />}</div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                     E-commerce Growth
                   </h3>
@@ -579,7 +586,7 @@ export default function Home() {
 
                 {/* Analytics Success */}
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-                  <div className="text-4xl mb-4">📊</div>
+                  <div className="text-4xl mb-4">{<Icon name='BarChart3' decorative />}</div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                     Data-Driven Results
                   </h3>
@@ -600,7 +607,7 @@ export default function Home() {
 
                 {/* Campaign Success */}
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-                  <div className="text-4xl mb-4">🚀</div>
+                  <div className="text-4xl mb-4">{<Icon name='Rocket' decorative />}</div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                     Campaign Excellence
                   </h3>
@@ -630,28 +637,28 @@ export default function Home() {
                     href="/branded-short-link-platform"
                     className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
                   >
-                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🏢</div>
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">{<Icon name='Building' decorative />}</div>
                     <div className="font-semibold text-gray-900 dark:text-white text-sm">Enterprise</div>
                   </Link>
                   <Link 
                     href="/qr-code-link-generator"
                     className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
                   >
-                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🍕</div>
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">{<Icon name='Tag' decorative />}</div>
                     <div className="font-semibold text-gray-900 dark:text-white text-sm">Restaurants</div>
                   </Link>
                   <Link 
                     href="/ephemeral-link-creator"
                     className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
                   >
-                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🎪</div>
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">{<Icon name='Tent' decorative />}</div>
                     <div className="font-semibold text-gray-900 dark:text-white text-sm">Events</div>
                   </Link>
                   <Link 
                     href="/context-aware-link-management"
                     className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
                   >
-                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">📚</div>
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">{<Icon name='Book' decorative />}</div>
                     <div className="font-semibold text-gray-900 dark:text-white text-sm">Education</div>
                   </Link>
                 </div>
@@ -677,7 +684,7 @@ export default function Home() {
                     className="group px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 hover:scale-105"
                   >
                     <span className="flex items-center justify-center gap-2">
-                      <span>🚀</span>
+                      <span>{<Icon name='Rocket' decorative />}</span>
                       <span>Start Building Smart Links</span>
                       <span className="group-hover:translate-x-1 transition-transform">→</span>
                     </span>
@@ -686,7 +693,7 @@ export default function Home() {
                     href="/dashboard"
                     className="px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-2xl font-bold text-lg hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
                   >
-                    <span>📊</span>
+                    <span>{<Icon name='BarChart3' decorative />}</span>
                     <span>View Analytics</span>
                   </Link>
                 </div>
@@ -838,7 +845,7 @@ export default function Home() {
           <div className="border-t border-gray-200 dark:border-gray-700 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <p className="text-gray-600 dark:text-gray-400 text-sm">
-                &copy; 2025 Universal Link Platform. Made with ❤️ for smart creators worldwide.
+                &copy; 2025 Universal Link Platform. Made with {<Icon name='Heart' decorative />} for smart creators worldwide.
               </p>
               <div className="mt-4 md:mt-0 flex space-x-6">
                 <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors text-sm">

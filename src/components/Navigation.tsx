@@ -94,6 +94,8 @@ export default function Navigation() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200/20 dark:border-gray-700/20 shadow-sm">
+      {/* Skip link for accessibility */}
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 p-2 bg-white dark:bg-gray-800 text-sm rounded shadow">Skip to main content</a>
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo + Tagline */}
@@ -128,9 +130,14 @@ export default function Navigation() {
                 className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 onMouseEnter={() => setIsSolutionsOpen(true)}
                 onMouseLeave={() => setIsSolutionsOpen(false)}
+                onFocus={() => setIsSolutionsOpen(true)}
+                onBlur={() => setIsSolutionsOpen(false)}
+                aria-haspopup="menu"
+                aria-expanded={isSolutionsOpen}
+                aria-controls="solutions-menu"
               >
                 Solutions
-                <ChevronDown className="ml-1 w-3 h-3" />
+                <ChevronDown className="ml-1 w-3 h-3" aria-hidden />
               </button>
 
               {/* Enhanced Solutions Menu */}
@@ -138,6 +145,8 @@ export default function Navigation() {
                 className={`absolute top-full left-0 mt-1 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 transition-all duration-200 ${
                   isSolutionsOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'
                 }`}
+                id="solutions-menu"
+                role="menu"
                 onMouseEnter={() => setIsSolutionsOpen(true)}
                 onMouseLeave={() => setIsSolutionsOpen(false)}
               >
@@ -152,6 +161,8 @@ export default function Navigation() {
                           setIsSolutionsOpen(false);
                           trackNavClick(item.name, item.href);
                         }}
+                        role="menuitem"
+                        aria-label={`${item.name} - ${item.description}`}
                       >
                         <div className="font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {item.name}

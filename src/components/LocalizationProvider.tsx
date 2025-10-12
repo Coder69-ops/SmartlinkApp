@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { Icon } from './ui/Icon';
 
 type Theme = 'default' | 'bangladesh' | 'campus' | 'business' | 'dark';
 type Language = 'en' | 'bn';
@@ -384,7 +385,10 @@ export function ThemeSelector({ className = '' }: { className?: string }) {
                 }
               `}
             >
-              🇺🇸 English
+              <span className="inline-flex items-center gap-2">
+                <Icon name="Globe" size={16} className="text-current" aria-label="English" />
+                English
+              </span>
             </button>
             <button
               onClick={() => setLanguage('bn')}
@@ -396,7 +400,10 @@ export function ThemeSelector({ className = '' }: { className?: string }) {
                 }
               `}
             >
-              🇧🇩 বাংলা
+              <span className="inline-flex items-center gap-2">
+                <Icon name="Globe" size={16} className="text-current" aria-label="Bengali" />
+                বাংলা
+              </span>
             </button>
           </div>
         </div>
@@ -409,10 +416,10 @@ export function ThemeSelector({ className = '' }: { className?: string }) {
             onChange={(e) => setRegion(e.target.value as Region)}
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
           >
-            <option value="global">🌍 Global</option>
-            <option value="BD">🇧🇩 Bangladesh</option>
-            <option value="US">🇺🇸 United States</option>
-            <option value="IN">🇮🇳 India</option>
+            <option value="global">Global</option>
+            <option value="BD">Bangladesh</option>
+            <option value="US">United States</option>
+            <option value="IN">India</option>
           </select>
         </div>
 

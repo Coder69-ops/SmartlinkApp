@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Icon } from '@/components/ui';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
@@ -233,7 +234,7 @@ export default function FloatingNav({
                         onClick={onUpgradeClick}
                         className="hidden sm:flex"
                       >
-                        ⚡ Upgrade
+                        {<Icon name='Zap' decorative />} Upgrade
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent>
@@ -367,7 +368,7 @@ export default function FloatingNav({
                   onClick={onUpgradeClick}
                   className="w-full"
                 >
-                  ⚡ Upgrade to {teamStats.planType === 'free' ? 'Pro' : 'Team'}
+                  {<Icon name='Zap' decorative />} Upgrade to {teamStats.planType === 'free' ? 'Pro' : 'Team'}
                 </Button>
               )}
               <Button

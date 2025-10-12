@@ -1,0 +1,269 @@
+{
+  "replaced": [
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\ai-powered-link-analytics\\page.tsx",
+      "emoji": "🤖",
+      "icon": "Robot",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\ai-powered-link-analytics\\page.tsx",
+      "emoji": "🤖",
+      "icon": "Robot",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\ai-powered-link-analytics\\page.tsx",
+      "emoji": "📊",
+      "icon": "BarChart3",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\ai-powered-link-analytics\\page.tsx",
+      "emoji": "📊",
+      "icon": "BarChart3",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\ai-powered-link-analytics\\page.tsx",
+      "emoji": "🔗",
+      "icon": "Link",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\ai-powered-link-analytics\\page.tsx",
+      "emoji": "🚀",
+      "icon": "Rocket",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\page.tsx",
+      "emoji": "🎨",
+      "icon": "Palette",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\page.tsx",
+      "emoji": "🔗",
+      "icon": "Link",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\page_backup.tsx",
+      "emoji": "⚡",
+      "icon": "Zap",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\total-clicks\\page.tsx",
+      "emoji": "🔗",
+      "icon": "Link",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\total-clicks\\page.tsx",
+      "emoji": "⚡",
+      "icon": "Zap",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\total-clicks\\page.tsx",
+      "emoji": "👆",
+      "icon": "Hand",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\total-clicks\\page.tsx",
+      "emoji": "👥",
+      "icon": "Users",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\total-clicks\\page.tsx",
+      "emoji": "📈",
+      "icon": "TrendingUp",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dashboard\\total-clicks\\page.tsx",
+      "emoji": "🏆",
+      "icon": "Trophy",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dynamic-link-builder\\page.tsx",
+      "emoji": "📊",
+      "icon": "BarChart3",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dynamic-link-builder\\page.tsx",
+      "emoji": "🔗",
+      "icon": "Link",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dynamic-link-builder\\page.tsx",
+      "emoji": "🚀",
+      "icon": "Rocket",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dynamic-link-builder\\page.tsx",
+      "emoji": "🚀",
+      "icon": "Rocket",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dynamic-link-builder\\page.tsx",
+      "emoji": "🚀",
+      "icon": "Rocket",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\dynamic-link-builder\\page.tsx",
+      "emoji": "📈",
+      "icon": "TrendingUp",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\features\\page.tsx",
+      "emoji": "📊",
+      "icon": "BarChart3",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\features\\page.tsx",
+      "emoji": "🔗",
+      "icon": "Link",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\features\\page.tsx",
+      "emoji": "🚀",
+      "icon": "Rocket",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "📊",
+      "icon": "BarChart3",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "📊",
+      "icon": "BarChart3",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🛒",
+      "icon": "ShoppingCart",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🚀",
+      "icon": "Rocket",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🚀",
+      "icon": "Rocket",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🏢",
+      "icon": "Building",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🍕",
+      "icon": "Tag",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🎪",
+      "icon": "Tent",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "📚",
+      "icon": "Book",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "❤️",
+      "icon": "Heart",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\AnalyticsDashboard.tsx",
+      "emoji": "📊",
+      "icon": "BarChart3",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\DashboardOverview.tsx",
+      "emoji": "🏆",
+      "icon": "Trophy",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\FloatingNav.tsx",
+      "emoji": "⚡",
+      "icon": "Zap",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\FloatingNav.tsx",
+      "emoji": "⚡",
+      "icon": "Zap",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\ThemeToggle.tsx",
+      "emoji": "☀️",
+      "icon": "Sun",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\ThemeToggle.tsx",
+      "emoji": "🌙",
+      "icon": "Moon",
+      "pattern": "jsx-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\TotalClicksAnalytics.tsx",
+      "emoji": "⚡",
+      "icon": "Zap",
+      "pattern": "inline-text"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\components\\TotalClicksAnalytics.tsx",
+      "emoji": "🏆",
+      "icon": "Trophy",
+      "pattern": "inline-text"
+    }
+  ],
+  "ambiguous": [
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🍕",
+      "suggested": "Tag"
+    },
+    {
+      "file": "C:\\Users\\Avijit\\Desktop\\universallink\\universallink\\src\\app\\page.tsx",
+      "emoji": "🎪",
+      "suggested": "Tent"
+    }
+  ],
+  "errors": []
+}

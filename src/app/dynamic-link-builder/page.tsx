@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Icon } from '@/components/ui';
 import Link from 'next/link';
 import SEOHead from '@/components/SEOHead';
 
@@ -132,14 +133,14 @@ export default function DynamicLinkBuilderPage() {
         }}
       />
 
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900/20 dark:to-purple-900/20">
+  <div id="main-content" className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900/20 dark:to-purple-900/20">
         {/* Hero Section */}
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
           <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-24">
             <div className="text-center mb-16">
               <div className="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-sm font-medium mb-6">
-                🚀 AI-Powered Link Intelligence
+                {<Icon name='Rocket' decorative />} AI-Powered Link Intelligence
               </div>
               
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
@@ -158,16 +159,18 @@ export default function DynamicLinkBuilderPage() {
                 <Link
                   href="/create"
                   className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-2xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
+                  aria-label="Create dynamic link"
                 >
-                  <span className="mr-2">🔗</span>
+                  <span className="mr-2">{<Icon name='Link' decorative />}</span>
                   Build Dynamic Link Now
                   <span className="ml-2">→</span>
                 </Link>
                 <Link
                   href="#demo"
                   className="inline-flex items-center px-8 py-4 border-2 border-blue-600 text-blue-600 dark:text-blue-400 font-semibold rounded-2xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-300"
+                  aria-label="Watch demo"
                 >
-                  <span className="mr-2">▶️</span>
+                  <span className="mr-2">{<Icon name='Play' decorative />}</span>
                   Watch Demo
                 </Link>
               </div>
@@ -179,11 +182,11 @@ export default function DynamicLinkBuilderPage() {
                   <span><strong>4.9/5</strong> from 1,200+ users</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">🚀</span>
+                  <span className="text-2xl">{<Icon name='Rocket' decorative />}</span>
                   <span><strong>50M+</strong> smart links created</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">📈</span>
+                  <span className="text-2xl">{<Icon name='TrendingUp' decorative />}</span>
                   <span><strong>35%</strong> avg. conversion increase</span>
                 </div>
               </div>
@@ -315,7 +318,7 @@ export default function DynamicLinkBuilderPage() {
                 href="/create"
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-2xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
               >
-                <span className="mr-2">🚀</span>
+                <span className="mr-2">{<Icon name='Rocket' decorative />}</span>
                 Start Building Free
                 <span className="ml-2">→</span>
               </Link>
@@ -323,7 +326,7 @@ export default function DynamicLinkBuilderPage() {
                 href="/dashboard"
                 className="inline-flex items-center px-8 py-4 border-2 border-blue-600 text-blue-600 dark:text-blue-400 font-semibold rounded-2xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-300"
               >
-                <span className="mr-2">📊</span>
+                <span className="mr-2">{<Icon name='BarChart3' decorative />}</span>
                 View Dashboard
               </Link>
             </div>

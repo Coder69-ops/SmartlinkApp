@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Icon } from '@/components/ui';
 import { format, subDays, startOfDay, endOfDay } from 'date-fns';
 import {
   LineChart,
@@ -123,7 +124,7 @@ export default function AnalyticsDashboard({ selectedLink, className = '' }: Ana
   if (!selectedLink) {
     return (
       <div className={`flex flex-col items-center justify-center py-16 ${className}`}>
-        <div className="text-6xl mb-4">📊</div>
+        <div className="text-6xl mb-4">{<Icon name='BarChart3' decorative />}</div>
         <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
           Select a Link
         </h3>

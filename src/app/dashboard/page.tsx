@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Icon } from '@/components/ui';
 import Link from 'next/link';
 import SmartLinkCard from '@/components/SmartLinkCard';
 import FloatingNav from '@/components/FloatingNav';
@@ -225,7 +226,7 @@ export default function Dashboard() {
               onClick={() => setShowThemeSelector(!showThemeSelector)}
               className="w-full flex items-center justify-center space-x-2 px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors"
             >
-              <span>🎨</span>
+              <span>{<Icon name='Palette' decorative />}</span>
               <span>Themes</span>
             </button>
           </div>
@@ -427,7 +428,7 @@ export default function Dashboard() {
               </div>
             ) : (
               <div className="text-center py-12">
-                <div className="text-6xl mb-4">🔗</div>
+                <div className="text-6xl mb-4">{<Icon name='Link' decorative />}</div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                   {t('dashboard.noLinks')}
                 </h3>

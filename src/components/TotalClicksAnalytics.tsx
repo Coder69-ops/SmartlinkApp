@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Icon } from '@/components/ui';
 import { format, subDays, parseISO } from 'date-fns';
 import {
   LineChart,
@@ -357,7 +358,7 @@ export default function TotalClicksAnalytics() {
         <div className="group relative overflow-hidden rounded-2xl transition-all duration-300 hover:shadow-2xl">
           <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-white/60 to-white/40 dark:from-gray-800/80 dark:via-gray-800/60 dark:to-gray-900/40 backdrop-blur-sm border border-white/20 dark:border-gray-700/50" />
           <div className="relative p-6">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">🏆 Top Performing Links</h3>
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">{<Icon name='Trophy' decorative />} Top Performing Links</h3>
             <div className="space-y-4">
               {data.topLinks.map((link, index) => (
                 <div key={link.slug} className="group/link relative overflow-hidden rounded-xl transition-all duration-200 hover:shadow-lg">
@@ -389,7 +390,7 @@ export default function TotalClicksAnalytics() {
         <div className="group relative overflow-hidden rounded-2xl transition-all duration-300 hover:shadow-2xl">
           <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-white/60 to-white/40 dark:from-gray-800/80 dark:via-gray-800/60 dark:to-gray-900/40 backdrop-blur-sm border border-white/20 dark:border-gray-700/50" />
           <div className="relative p-6">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">⚡ Recent Activity</h3>
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">{<Icon name='Zap' decorative />} Recent Activity</h3>
             <div className="space-y-3 max-h-[400px] overflow-y-auto">
               {data.recentClicks.map((click, index) => (
                 <div key={index} className="relative overflow-hidden rounded-lg transition-all duration-150 hover:shadow-md">

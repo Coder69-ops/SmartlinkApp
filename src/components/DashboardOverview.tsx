@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Icon } from '@/components/ui';
 import { 
   LineChart, 
   Line, 
@@ -114,7 +115,7 @@ export default function DashboardOverview() {
       {/* Top Performing Links */}
       <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          🏆 Top Performing Links
+          {<Icon name='Trophy' decorative />} Top Performing Links
         </h3>
         <div className="space-y-3">
           {stats.topLinks.map((link, index) => (
