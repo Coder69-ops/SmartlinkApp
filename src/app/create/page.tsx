@@ -219,7 +219,7 @@ export default function CreatePage() {
               "@type": "WebPage",
               "name": "Create Smart Link - Universal Link",
               "description": "Create short, trackable smart links with QR codes, analytics, and optional custom aliases.",
-              "url": typeof window !== 'undefined' ? window.location.href : 'https://your-domain.example/create',
+              "url": (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000') + '/create',
               "mainEntity": {
                 "@type": "Service",
                 "name": "Smart Link Creation",

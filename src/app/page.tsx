@@ -142,13 +142,13 @@ export default function Home() {
                   "@type": "WebPage",
                   "name": "Universal Link - Create Smart Links",
                   "description": "Quickly create trackable smart links with custom aliases, QR codes, and analytics.",
-                  "url": typeof window !== 'undefined' ? window.location.href : 'https://your-domain.example/',
+                  "url": (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000') + '/',
                   "potentialAction": {
                     "@type": "CreateAction",
                     "name": "Create Smart Link",
                     "target": {
                       "@type": "EntryPoint",
-                      "urlTemplate": typeof window !== 'undefined' ? window.location.href : 'https://your-domain.example/'
+                      "urlTemplate": (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000') + '/'
                     }
                   }
                 }) }}
