@@ -77,10 +77,15 @@ async function handleMockLinkCreation(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    await dbConnect();
-    
+    const db = await dbConnect();
+
+    // If DB connection failed and we're in development, use the mock creator
+    if (!db && process.env.NODE_ENV === 'development') {
+      return await handleMockLinkCreation(req);
+    }
+
     const body = await req.json();
-    const { target } = body;
+    const { target, slug: requestedSlug } = body;
 
     if (!target) {
       return NextResponse.json({ error: 'Target URL is required' }, { status: 400 });
@@ -92,16 +97,41 @@ export async function POST(req: Request) {
       processedTarget = `https://${target}`;
     }
 
-    // Generate unique slug
-    const slug = await generateUniqueSlug();
+    // Normalize requested slug when provided
+    let finalSlug: string | null = null;
+    if (requestedSlug) {
+      const normalized = (requestedSlug || '').toLowerCase().trim().replace(/[^a-z0-9-_]/g, '-').replace(/-{2,}/g, '-').slice(0, 64);
+      // Check uniqueness
+      // Only consider a slug taken if an active link currently owns it
+      const exists = await Link.findOne({ slug: normalized, status: 'active' }).lean().exec();
+      if (exists) {
+        // Suggest an alternative by appending a short unique suffix
+        const alt = `${normalized}-${(await generateUniqueSlug(4)).toLowerCase()}`;
+        return NextResponse.json({ error: 'Slug already in use', suggestion: alt }, { status: 409 });
+      }
+      finalSlug = normalized;
+    }
 
-    // Generate QR codes
-  const shortUrl = buildShortUrl(slug, req.headers as any);
+    // If no slug provided, generate one and ensure uniqueness
+    if (!finalSlug) {
+      let tries = 0;
+      while (!finalSlug && tries < 6) {
+        const candidate = await generateUniqueSlug();
+        // Only consider collisions with active links
+        const exists = await Link.findOne({ slug: candidate, status: 'active' }).lean().exec();
+        if (!exists) finalSlug = candidate;
+        tries++;
+      }
+      if (!finalSlug) finalSlug = await generateUniqueSlug();
+    }
+
+    // Generate QR codes and shortUrl
+    const shortUrl = buildShortUrl(finalSlug, req.headers as any);
     const qrCodes = await generateQRCodes(shortUrl);
 
     const newLink = await Link.create({
       target: processedTarget,
-      slug,
+      slug: finalSlug,
       targetType: 'url',
       qr: qrCodes,
       status: 'active'
@@ -114,6 +144,14 @@ export async function POST(req: Request) {
     }, { status: 201 });
   } catch (error) {
     console.error('Error creating link:', error);
+    // If it's a Mongo duplicate key error, return 409 with suggestion
+    // (defensive - should be rare because we check earlier)
+    // @ts-ignore
+    if ((error as any)?.code === 11000) {
+      const dupSlug = (error as any)?.keyValue?.slug || null;
+      const suggestion = dupSlug ? `${dupSlug}-${(await generateUniqueSlug(4)).toLowerCase()}` : null;
+      return NextResponse.json({ error: 'Slug conflict', suggestion }, { status: 409 });
+    }
     return NextResponse.json({ 
       error: 'Internal Server Error',
       details: process.env.NODE_ENV === 'development' ? (error as Error).message : undefined

@@ -25,6 +25,7 @@ export default function CreatePage() {
   const [aliasAvailable, setAliasAvailable] = useState<boolean | null>(null);
   const [checkingAlias, setCheckingAlias] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [suggestedSlug, setSuggestedSlug] = useState<string | null>(null);
   const [favicon, setFavicon] = useState<string | null>(null);
   const [qrUrl, setQrUrl] = useState<string | null>(null);
   const [hostPreview, setHostPreview] = useState<string | null>(null);
@@ -66,7 +67,18 @@ export default function CreatePage() {
     t = setTimeout(async () => {
       try {
         const res = await fetch(`/api/links/${encodeURIComponent(alias)}`);
-        setAliasAvailable(res.ok);
+        if (!res.ok) {
+          // 404 means not found => available
+          setAliasAvailable(true);
+        } else {
+          const data = await res.json().catch(() => ({}));
+          // If link exists but is not active, consider available
+          if (data?.status && data.status !== 'active') {
+            setAliasAvailable(true);
+          } else {
+            setAliasAvailable(false);
+          }
+        }
       } catch (e) {
         setAliasAvailable(null);
       } finally {
@@ -116,6 +128,16 @@ export default function CreatePage() {
       const data = await res.json().catch(() => ({}));
       setProgress(80);
       if (!res.ok) {
+        if (res.status === 409) {
+          // show suggestion if provided
+          setError(data?.error || 'Slug conflict');
+          if (data?.suggestion) {
+            // surface suggestion to user but don't auto-apply — let user accept
+            setSuggestedSlug(data.suggestion);
+            setAliasAvailable(false);
+          }
+          throw new Error(data?.error || 'Conflict');
+        }
         throw new Error((data && data.error) || `Failed to create link (${res.status})`);
       }
       setLink(data);
@@ -147,6 +169,15 @@ export default function CreatePage() {
       setLoading(false);
       setTimeout(() => setProgress(0), 400);
     }
+  };
+
+  const acceptSuggestion = () => {
+    if (!suggestedSlug) return;
+    setAlias(suggestedSlug);
+    setSuggestedSlug(null);
+    // submit form programmatically
+    const form = document.getElementById('create-form') as HTMLFormElement | null;
+    if (form) form.requestSubmit();
   };
 
   const copyToClipboard = async () => {
@@ -253,6 +284,14 @@ export default function CreatePage() {
                   {checkingAlias ? <span className="inline-flex items-center gap-2 text-gray-400">Checking...</span> : alias ? (aliasAvailable ? <span className="text-green-400">Available</span> : <span className="text-red-400">Taken</span>) : null}
                 </div>
               </div>
+              {suggestedSlug && (
+                <div className="mt-3 p-3 bg-yellow-50 dark:bg-yellow-900/10 rounded-md border border-yellow-100 dark:border-yellow-800 flex items-center justify-between">
+                  <div className="text-sm text-yellow-700 dark:text-yellow-200">Suggested available slug: <span className="font-mono ml-2">{suggestedSlug}</span></div>
+                  <div>
+                    <button onClick={acceptSuggestion} type="button" className="px-3 py-2 rounded-md bg-yellow-600 text-white">Use suggestion</button>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Options: auto-copy, open in new tab */}
