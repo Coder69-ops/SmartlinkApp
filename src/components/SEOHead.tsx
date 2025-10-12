@@ -16,9 +16,24 @@ interface SEOHeadProps {
   alternateLanguages?: { href: string; hreflang: string }[];
 }
 
+// Utility functions for SEO compliance
+const truncateTitle = (title: string, maxLength: number = 60): string => {
+  if (title.length <= maxLength) return title;
+  const truncated = title.substring(0, maxLength);
+  const lastSpace = truncated.lastIndexOf(' ');
+  return lastSpace > 40 ? truncated.substring(0, lastSpace) + '...' : truncated + '...';
+};
+
+const truncateDescription = (description: string, maxLength: number = 160): string => {
+  if (description.length <= maxLength) return description;
+  const truncated = description.substring(0, maxLength);
+  const lastSpace = truncated.lastIndexOf(' ');
+  return lastSpace > 120 ? truncated.substring(0, lastSpace) + '...' : truncated + '...';
+};
+
 export default function SEOHead({
-  title = "Smart Link Platform - AI-Powered Dynamic Link Builder | Universal Link",
-  description = "Create intelligent links with AI context detection, micro-expansions, and real-time analytics. Build dynamic QR codes, ephemeral links, and micro-campaigns with our smart link platform.",
+  title = "Smart Link Platform – AI Dynamic Link Builder",
+  description = "Create smart links with AI context, dynamic behavior, QR codes, and real-time analytics.",
   keywords = "smart link platform, AI URL shortener, dynamic link builder, context-aware link management, QR code generator, AI-powered link analytics, branded short link platform, ephemeral link creator, micro campaign link builder",
   canonical,
   ogImage = "/og-image.png",
@@ -31,9 +46,28 @@ export default function SEOHead({
   noIndex = false,
   alternateLanguages = []
 }: SEOHeadProps) {
+  // Optimization utilities with length enforcement
+  const truncateTitle = (text: string, maxLength: number = 60): string => {
+    if (text.length <= maxLength) return text;
+    const truncated = text.substring(0, maxLength);
+    const lastSpaceIndex = truncated.lastIndexOf(' ');
+    return lastSpaceIndex > 0 ? truncated.substring(0, lastSpaceIndex) : truncated;
+  };
+
+  const truncateDescription = (text: string, maxLength: number = 160): string => {
+    if (text.length <= maxLength) return text;
+    const truncated = text.substring(0, maxLength);
+    const lastSpaceIndex = truncated.lastIndexOf(' ');
+    return lastSpaceIndex > 0 ? truncated.substring(0, lastSpaceIndex) : truncated;
+  };
+
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://universallink.ai';
   const fullCanonical = canonical ? `${baseUrl}${canonical}` : undefined;
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
+  
+  // Apply length optimization
+  const optimizedTitle = truncateTitle(title);
+  const optimizedDescription = truncateDescription(description);
 
   // Default structured data for the Smart Link Platform
   const defaultStructuredData = {
@@ -109,8 +143,8 @@ export default function SEOHead({
   return (
     <Head>
       {/* Basic Meta Tags */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <title>{optimizedTitle}</title>
+      <meta name="description" content={optimizedDescription} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content={author} />
       <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
@@ -121,13 +155,23 @@ export default function SEOHead({
       {/* Canonical URL */}
       {fullCanonical && <link rel="canonical" href={fullCanonical} />}
       
+      {/* Hreflang Links */}
+      <link rel="alternate" hrefLang="en" href={baseUrl + (canonical || '/')} />
+      <link rel="alternate" hrefLang="bn-BD" href={baseUrl + '/bn' + (canonical || '/')} />
+      <link rel="alternate" hrefLang="x-default" href={baseUrl + (canonical || '/')} />
+      
+      {/* Additional Alternate Language Links */}
+      {alternateLanguages.map((lang) => (
+        <link key={lang.hreflang} rel="alternate" hrefLang={lang.hreflang} href={lang.href} />
+      ))}
+      
       {/* Open Graph Meta Tags */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={optimizedTitle} />
+      <meta property="og:description" content={optimizedDescription} />
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={fullCanonical || baseUrl} />
       <meta property="og:image" content={fullOgImage} />
-      <meta property="og:image:alt" content={title} />
+      <meta property="og:image:alt" content={optimizedTitle} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:site_name" content="Universal Link Platform" />
@@ -135,10 +179,10 @@ export default function SEOHead({
       
       {/* Twitter Card Meta Tags */}
       <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={optimizedTitle} />
+      <meta name="twitter:description" content={optimizedDescription} />
       <meta name="twitter:image" content={fullOgImage} />
-      <meta name="twitter:image:alt" content={title} />
+      <meta name="twitter:image:alt" content={optimizedTitle} />
       <meta name="twitter:site" content="@UniversalLink" />
       <meta name="twitter:creator" content="@UniversalLink" />
       
@@ -147,16 +191,15 @@ export default function SEOHead({
       {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
       {author && <meta property="article:author" content={author} />}
       
-      {/* Alternate Language Links */}
-      {alternateLanguages.map((lang) => (
-        <link key={lang.hreflang} rel="alternate" hrefLang={lang.hreflang} href={lang.href} />
-      ))}
-      
-      {/* DNS Prefetch and Preconnect */}
+      {/* Performance Optimized Preconnects */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-      <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+      {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+      )}
+      {process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID && (
+        <link rel="preconnect" href="https://connect.facebook.net" />
+      )}
       
       {/* Favicon and Icons */}
       <link rel="icon" href="/favicon.ico" />

@@ -23,6 +23,15 @@ const envSchema = z.object({
   
   // Analytics (optional)
   ANALYTICS_TOKEN: z.string().optional(),
+  NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
+  
+  // Social & Tracking (optional)
+  NEXT_PUBLIC_FACEBOOK_PIXEL_ID: z.string().optional(),
+  FACEBOOK_APP_ID: z.string().optional(),
+  
+  // SEO Verification (optional)
+  GOOGLE_SITE_VERIFICATION: z.string().optional(),
+  BING_SITE_VERIFICATION: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

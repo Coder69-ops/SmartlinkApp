@@ -48,6 +48,22 @@
     --ring: 224.3 76.3% 48%;
   }
 
+  /* Performance optimized animation utilities */
+  .animate-delay-0 { animation-delay: 0ms; }
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-600 { animation-delay: 600ms; }
+  .animate-delay-700 { animation-delay: 700ms; }
+  .animate-delay-800 { animation-delay: 800ms; }
+  .animate-delay-900 { animation-delay: 900ms; }
+  
+  /* Chart and visualization optimizations */
+  .chart-text-xs { font-size: 10px; }
+  .chart-text-sm { font-size: 12px; }
+  
   /* Better text selection visibility */
   ::selection {
     background-color: rgba(59, 130, 246, 0.3); /* Blue with transparency */

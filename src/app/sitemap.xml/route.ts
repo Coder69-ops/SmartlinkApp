@@ -179,7 +179,7 @@ export async function GET() {
     // Combine static and dynamic pages
     const allPages = [...staticPages, ...dynamicPages];
 
-    // Generate XML sitemap
+    // Generate XML sitemap with hreflang support
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
@@ -192,6 +192,9 @@ ${allPages.map(page => `  <url>
     <lastmod>${page.lastMod}</lastmod>
     <changefreq>${page.changeFreq}</changefreq>
     <priority>${page.priority}</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${page.url}" />
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="${baseUrl}/bn${page.url}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.url}" />
   </url>`).join('\n')}
 </urlset>`;
 

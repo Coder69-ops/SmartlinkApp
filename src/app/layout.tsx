@@ -5,6 +5,7 @@ import { LocalizationProvider } from "@/components/LocalizationProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/Tooltip";
 import { ToastProvider } from "@/components/ui/Toast";
+import { FacebookPixel } from "@/components/FacebookPixel";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,10 +37,10 @@ const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://universallink.ai';
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Smart Link Platform - AI-Powered Dynamic Link Builder | Universal Link",
-    template: "%s | Universal Link - Smart Link Platform"
+    default: "Smart Link Platform – AI Dynamic Link Builder",
+    template: "%s | Universal Link Platform"
   },
-  description: "Create intelligent links with AI context detection, micro-expansions, and real-time analytics. Build dynamic QR codes, ephemeral links, and micro-campaigns with our smart link platform.",
+  description: "Create smart links with AI context, dynamic behavior, QR codes, and real-time analytics.",
   keywords: [
     // Primary focus keywords (Tier 1)
     "dynamic link builder",
@@ -80,8 +81,8 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: baseUrl,
     siteName: 'Universal Link Platform',
-    title: 'Smart Link Platform - AI-Powered Dynamic Link Builder',
-    description: 'Transform any URL into an intelligent, context-aware smart link with AI-powered micro-expansions and advanced analytics.',
+    title: 'Smart Link Platform – AI Dynamic Link Builder',
+    description: 'Create smart links with AI context, dynamic behavior, QR codes, and real-time analytics.',
     images: [
       {
         url: `${baseUrl}/og-image.png`,
@@ -103,8 +104,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@UniversalLink',
     creator: '@UniversalLink',
-    title: 'Smart Link Platform - AI-Powered Dynamic Link Builder',
-    description: 'Create intelligent links with AI context detection, micro-expansions, and real-time analytics.',
+    title: 'Smart Link Platform – AI Dynamic Link Builder',
+    description: 'Create smart links with AI context, dynamic behavior, QR codes, and real-time analytics.',
     images: [`${baseUrl}/og-image.png`],
   },
   robots: {
@@ -133,6 +134,11 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   alternates: {
     canonical: baseUrl,
+    languages: {
+      'en': baseUrl,
+      'bn-BD': `${baseUrl}/bn`,
+      'x-default': baseUrl,
+    },
     types: {
       'application/rss+xml': `${baseUrl}/feed.xml`,
     },
@@ -172,17 +178,25 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Preconnect for performance */}
+        {/* Critical resource hints for mobile performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         
-        {/* Font preloading for better performance */}
+        {/* Conditional DNS prefetch for analytics */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        )}
+        
+        {/* Optimized Bengali font loading - async */}
         <link 
           href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" 
           rel="stylesheet" 
         />
+        
+        {/* Social media integrations (conditional) */}
+        {process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID && (
+          <link rel="preconnect" href="https://connect.facebook.net" />
+        )}
         
         {/* Structured Data for Organization */}
         <script
@@ -268,6 +282,11 @@ export default function RootLayout({
             </LocalizationProvider>
           </ToastProvider>
         </ThemeProvider>
+        
+        {/* Conditional Facebook Pixel */}
+        {process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID && (
+          <FacebookPixel pixelId={process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID} />
+        )}
       </body>
     </html>
   );
