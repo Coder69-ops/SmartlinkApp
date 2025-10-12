@@ -1,0 +1,371 @@
+
+// src/lib/link.ts
+import dbConnect from '@/lib/db';
+import { Link, type ILink } from '@/models';
+import { nanoid } from 'nanoid';
+import QRCode from 'qrcode';
+import * as cheerio from 'cheerio';
+import crypto from 'crypto';
+import { expansionsRegistry, getMiniPageCandidates, type ExpansionKey } from '@/lib/expansionRegistry';
+
+// Context type for link operations
+export interface LinkContext {
+  device?: string;
+  country?: string;
+  hour?: number;
+  ref?: string;
+  ua?: string;
+  sessionId?: string;
+}
+
+// Result type for rule evaluation
+export interface RuleEvaluationResult {
+  blocked: boolean;
+  reason?: string;
+  redirect?: string;
+  message?: string;
+}
+
+// Result type for expansion application
+export interface ExpansionResult {
+  type: 'redirect' | 'mini';
+  target?: string;
+  data?: any;
+}
+
+// Get link by slug with caching consideration
+export async function getLinkBySlug(slug: string): Promise<ILink | null> {
+  await dbConnect();
+  const link = await Link.findOne({ slug, status: 'active' });
+  return link;
+}
+
+// Generate unique slug
+export async function generateUniqueSlug(length: number = 7): Promise<string> {
+  await dbConnect();
+  
+  let attempts = 0;
+  const maxAttempts = 10;
+  
+  while (attempts < maxAttempts) {
+    const slug = nanoid(length);
+    const existing = await Link.findOne({ slug });
+    
+    if (!existing) {
+      return slug;
+    }
+    attempts++;
+  }
+  
+  // If we can't find a unique slug, increase length
+  return nanoid(length + 1);
+}
+
+// Generate QR codes for a link
+export async function generateQRCodes(url: string): Promise<{ svgUrl: string; pngUrl: string }> {
+  try {
+    // Generate SVG QR code
+    const svgString = await QRCode.toString(url, {
+      type: 'svg',
+      width: 200,
+      margin: 1,
+      color: {
+        dark: '#000000',
+        light: '#FFFFFF'
+      }
+    });
+    
+    // Generate PNG QR code as data URL
+    const pngDataUrl = await QRCode.toDataURL(url, {
+      width: 200,
+      margin: 1,
+      color: {
+        dark: '#000000FF',
+        light: '#FFFFFFFF'
+      }
+    });
+    
+    return {
+      svgUrl: `data:image/svg+xml;base64,${Buffer.from(svgString).toString('base64')}`,
+      pngUrl: pngDataUrl
+    };
+  } catch (error) {
+    console.error('Error generating QR codes:', error);
+    throw new Error('Failed to generate QR codes');
+  }
+}
+
+// Scrape metadata from URL
+export async function scrapeMetadata(url: string): Promise<{
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: string;
+  provider?: string;
+  author?: string;
+  duration?: string;
+  price?: string;
+  currency?: string;
+}> {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'SmartLink Bot 1.0 (+https://your-domain.com/bot)'
+      },
+      // Use AbortController for timeout since RequestInit has no timeout field
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+    
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    
+    const html = await response.text();
+    const $ = cheerio.load(html);
+    
+    // Extract Open Graph and meta tags
+    const title = $('meta[property="og:title"]').attr('content') || 
+                  $('meta[name="twitter:title"]').attr('content') ||
+                  $('title').text() ||
+                  '';
+    
+    const description = $('meta[property="og:description"]').attr('content') ||
+                       $('meta[name="twitter:description"]').attr('content') ||
+                       $('meta[name="description"]').attr('content') ||
+                       '';
+    
+    const image = $('meta[property="og:image"]').attr('content') ||
+                  $('meta[name="twitter:image"]').attr('content') ||
+                  '';
+    
+    const type = $('meta[property="og:type"]').attr('content') || '';
+    const provider = $('meta[property="og:site_name"]').attr('content') || 
+                    new URL(url).hostname.replace('www.', '');
+    
+    const author = $('meta[name="author"]').attr('content') ||
+                  $('meta[property="article:author"]').attr('content') ||
+                  '';
+                  
+    const duration = $('meta[property="video:duration"]').attr('content') ||
+                    $('meta[property="music:duration"]').attr('content') ||
+                    '';
+                    
+    const price = $('meta[property="product:price:amount"]').attr('content') ||
+                 $('meta[property="og:price:amount"]').attr('content') ||
+                 '';
+                 
+    const currency = $('meta[property="product:price:currency"]').attr('content') ||
+                    $('meta[property="og:price:currency"]').attr('content') ||
+                    '';
+    
+    return {
+      title: title.trim().substring(0, 200),
+      description: description.trim().substring(0, 500),
+      image: image ? new URL(image, url).href : undefined,
+      type,
+      provider: provider.trim(),
+      author: author.trim(),
+      duration: duration.trim(),
+      price: price.trim(),
+      currency: currency.trim()
+    };
+  } catch (error) {
+    console.error('Error scraping metadata:', error);
+    return {};
+  }
+}
+
+// Detect content type and suggest expansions
+export function detectContentType(url: string, metadata: any): {
+  type: 'url' | 'event' | 'job' | 'menu' | 'article' | 'video' | 'social' | 'product' | 'poll' | 'form';
+  suggestedExpansions: string[];
+  confidence: number;
+} {
+  const urlLower = url.toLowerCase();
+  const title = (metadata.title || '').toLowerCase();
+  const description = (metadata.description || '').toLowerCase();
+  const combined = `${title} ${description}`;
+  
+  // Event detection
+  if (
+    metadata.type === 'event' ||
+    /\b(event|meetup|conference|workshop|seminar|webinar|gathering)\b/.test(combined) ||
+    /\b(tickets?|register|rsvp|attend)\b/.test(combined) ||
+    urlLower.includes('eventbrite') ||
+    urlLower.includes('meetup.com')
+  ) {
+    return {
+      type: 'event',
+      suggestedExpansions: ['event-rsvp', 'feedback-gate', 'scan-context']
+    };
+  }
+  
+  // Job detection
+  if (
+    /\b(job|career|position|hiring|employment|vacancy)\b/.test(combined) ||
+    /\b(apply|cv|resume|interview)\b/.test(combined) ||
+    urlLower.includes('linkedin.com/jobs') ||
+    urlLower.includes('indeed.com')
+  ) {
+    return {
+      type: 'job',
+      suggestedExpansions: ['mini-page', 'feedback-gate', 'file-upload']
+    };
+  }
+  
+  // Menu/Restaurant detection
+  if (
+    /\b(menu|restaurant|food|dining|order|delivery)\b/.test(combined) ||
+    urlLower.includes('zomato') ||
+    urlLower.includes('foodpanda')
+  ) {
+    return {
+      type: 'menu',
+      suggestedExpansions: ['scan-context', 'feedback-gate', 'mini-campaign']
+    };
+  }
+  
+  // Video detection
+  if (
+    metadata.type === 'video' ||
+    urlLower.includes('youtube.com') ||
+    urlLower.includes('vimeo.com') ||
+    /\b(video|watch|stream)\b/.test(combined)
+  ) {
+    return {
+      type: 'video',
+      suggestedExpansions: ['feedback-gate', 'mini-campaign', 'scan-context']
+    };
+  }
+  
+  // Social media detection
+  if (
+    urlLower.includes('facebook.com') ||
+    urlLower.includes('twitter.com') ||
+    urlLower.includes('instagram.com') ||
+    urlLower.includes('linkedin.com')
+  ) {
+    return {
+      type: 'social',
+      suggestedExpansions: ['mini-campaign', 'feedback-gate']
+    };
+  }
+  
+  // Default article/general content
+  return {
+    type: 'article',
+    suggestedExpansions: ['feedback-gate', 'mini-campaign']
+  };
+}
+
+// Evaluate rules for a link
+export function evaluateRules(link: ILink, ctx: LinkContext): RuleEvaluationResult {
+  const now = new Date();
+  
+  // Check expiry
+  if (link.rules?.expiryAt && link.rules.expiryAt < now) {
+    return { blocked: true, reason: 'expired' };
+  }
+  
+  // Check click cap
+  if (link.rules?.clickCap && link.clickCount >= link.rules.clickCap) {
+    return { blocked: true, reason: 'click_cap_reached' };
+  }
+  
+  // Check time windows
+  if (link.rules?.timeWindows && link.rules.timeWindows.length > 0) {
+    const currentHour = ctx.hour || new Date().getUTCHours();
+    const currentDay = new Date().getUTCDay(); // 0 = Sunday
+    
+    const isInTimeWindow = link.rules.timeWindows.some(window => {
+      const startHour = parseInt(window.start.split(':')[0]);
+      const endHour = parseInt(window.end.split(':')[0]);
+      
+      // Check day restriction
+      if (window.days && window.days.length > 0 && !window.days.includes(currentDay)) {
+        return false;
+      }
+      
+      // Check time restriction
+      if (currentHour >= startHour && currentHour <= endHour) {
+        return true;
+      }
+      
+      return false;
+    });
+    
+    if (!isInTimeWindow) {
+      return { blocked: true, reason: 'outside_time_window' };
+    }
+  }
+  
+  // Check geo rules for redirects
+  if (link.rules?.geoRules && ctx.country) {
+    const geoRule = link.rules.geoRules.find(rule => rule.country === ctx.country);
+    if (geoRule) {
+      if (geoRule.target) {
+        return { blocked: false, redirect: geoRule.target };
+      }
+      if (geoRule.message) {
+        return { blocked: true, reason: 'geo_restricted', message: geoRule.message };
+      }
+    }
+  }
+  
+  // Check device-specific rules
+  if (link.rules?.deviceRules && ctx.device) {
+    if (ctx.device === 'mobile' && link.rules.deviceRules.mobileTarget) {
+      return { blocked: false, redirect: link.rules.deviceRules.mobileTarget };
+    }
+    if (ctx.device === 'desktop' && link.rules.deviceRules.desktopTarget) {
+      return { blocked: false, redirect: link.rules.deviceRules.desktopTarget };
+    }
+  }
+  
+  return { blocked: false };
+}
+
+// Apply expansions and determine final action
+export async function applyExpansions(link: ILink, ctx: LinkContext): Promise<ExpansionResult> {
+  const enabledEntries = Object.entries(link.expansions || {}).filter(([, cfg]) => cfg.enabled);
+  const enabledKeys = enabledEntries.map(([key]) => key as ExpansionKey);
+
+  // Give registry hooks a chance to influence resolution
+  for (const [key, cfg] of enabledEntries) {
+    const def = expansionsRegistry[key as ExpansionKey];
+    if (def?.onResolve) {
+      try {
+        const res = await def.onResolve(cfg.config, ctx);
+        if (res?.overrideTarget) {
+          return { type: 'redirect', target: res.overrideTarget };
+        }
+        if (res?.rewriteToMiniPage) {
+          return { type: 'mini', data: { expansion: key, config: cfg.config } };
+        }
+      } catch (e) {
+        console.warn('Expansion resolve error', key, e);
+      }
+    }
+  }
+
+  const miniCandidates = getMiniPageCandidates(enabledKeys as string[]);
+  if (miniCandidates.length > 0) {
+    const chosen = miniCandidates[0];
+    return { type: 'mini', data: { expansion: chosen, config: (link.expansions as any)?.[chosen]?.config } };
+  }
+
+  return { type: 'redirect' };
+}
+
+// Hash IP for privacy
+export function hashIP(ip: string, salt: string = 'smart-link-salt'): string {
+  return crypto.createHash('sha256').update(ip + salt).digest('hex').substring(0, 16);
+}
+
+// Hash User Agent for privacy
+export function hashUserAgent(ua: string, salt: string = 'smart-link-salt'): string {
+  return crypto.createHash('sha256').update(ua + salt).digest('hex').substring(0, 16);
+}
