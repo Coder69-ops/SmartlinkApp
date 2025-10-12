@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLocalization } from '@/components/LocalizationProvider';
-import { ThemeToggle } from '@/components/ThemeToggle';
+import Navigation from '@/components/Navigation';
 import { 
   ResponsiveText, 
   ResponsiveButton, 
@@ -95,39 +95,8 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Header */}
-      <header className="relative z-10 px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link 
-            href="/" 
-            className="flex items-center space-x-3 group"
-          >
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform duration-200">
-              <span className="text-white font-bold text-lg">UL</span>
-            </div>
-            <div>
-              <ResponsiveText variant="h3" className="text-gray-900 dark:text-white font-bold">
-                Universal Link
-              </ResponsiveText>
-              <div className="text-xs text-gray-500 dark:text-gray-400 -mt-1">Smart Links Platform</div>
-            </div>
-          </Link>
-
-          <div className="flex items-center space-x-4">
-            <ThemeToggle />
-            <TimeGreeting className="hidden md:flex" />
-            <Link 
-              href="/dashboard"
-              className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white font-medium transition-colors"
-            >
-              Dashboard
-            </Link>
-            <ResponsiveButton variant="primary" size="sm">
-              Sign In
-            </ResponsiveButton>
-          </div>
-        </div>
-      </header>
+      {/* Navigation */}
+      <Navigation />
 
       {/* Main Content */}
       <main className="relative z-10 px-6">
@@ -147,24 +116,26 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* Main Heading */}
+                {/* Main Heading - SEO Optimized */}
                 <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                  <span className="text-gray-900 dark:text-white">Transform Your Links</span>
-                  <br />
-                  <span className="text-gray-900 dark:text-white">into </span>
+                  <span className="text-gray-900 dark:text-white">AI-Powered </span>
                   <span className="relative inline-block">
                     <span className="relative z-10 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
-                      Smart Experiences
+                      Dynamic Link Builder
                     </span>
                     <span className="absolute -bottom-2 left-0 w-full h-3 bg-gradient-to-r from-blue-500/20 to-purple-500/20 dark:from-blue-500/30 dark:to-purple-500/30 blur-sm"></span>
                   </span>
+                  <br />
+                  <span className="text-gray-900 dark:text-white">for Smart Link Platform</span>
                 </h1>
 
-                {/* Subtitle */}
+                {/* Subtitle - Keyword Rich */}
                 <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed mb-8">
                   Create intelligent links with{' '}
-                  <span className="font-semibold text-gray-900 dark:text-white">AI-powered insights</span>,{' '}
-                  beautiful analytics, and seamless user experiences.
+                  <span className="font-semibold text-blue-600 dark:text-blue-400">AI context detection</span>,{' '}
+                  <span className="font-semibold text-purple-600 dark:text-purple-400">context-aware link management</span>, and{' '}
+                  <span className="font-semibold text-pink-600 dark:text-pink-400">real-time analytics</span>.{' '}
+                  Build dynamic QR codes, ephemeral links, and micro-campaigns.
                 </p>
 
                 {/* Stats */}
@@ -365,18 +336,154 @@ export default function Home() {
             </GeoContent>
           </div>
 
-          {/* Features Section */}
+            {/* AI Solutions Showcase */}
+          <section className="py-20 bg-gradient-to-br from-blue-50/50 to-purple-50/50 dark:from-blue-900/10 dark:to-purple-900/10">
+            <div className="max-w-7xl mx-auto px-6">
+              <div className="text-center mb-16">
+                <div className="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-sm font-medium mb-6">
+                  🤖 AI-Powered Solutions
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                  Smart URL Tracking Tool with AI-Powered Link Analytics
+                </h2>
+                <p className="text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto mb-12">
+                  The most advanced <strong>branded short link platform</strong> with{' '}
+                  <strong>ephemeral link creator</strong> capabilities and{' '}
+                  <strong>micro campaign link builder</strong> features. 
+                  Transform your marketing with our intelligent QR code link generator.
+                </p>
+              </div>
+
+              {/* Featured Solutions Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                {/* Dynamic Link Builder */}
+                <Link 
+                  href="/dynamic-link-builder"
+                  className="group relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border border-blue-200/50 dark:border-blue-700/50"
+                >
+                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl blur-2xl opacity-0 group-hover:opacity-20 transition duration-1000"></div>
+                  <div className="relative">
+                    <div className="flex items-center mb-6">
+                      <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl mr-4 group-hover:scale-110 transition-transform">
+                        🔗
+                      </div>
+                      <div>
+                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          Dynamic Link Builder
+                        </h3>
+                        <div className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-sm font-medium mt-2">
+                          Most Popular
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 dark:text-gray-300 text-lg mb-6 leading-relaxed">
+                      Create <strong>context-aware smart links</strong> that automatically adapt to user device, location, 
+                      and behavior. Build intelligent URLs with AI-powered micro-expansions.
+                    </p>
+                    <div className="flex items-center text-blue-600 dark:text-blue-400 font-semibold group-hover:gap-2 transition-all">
+                      Learn More <span className="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                  </div>
+                </Link>
+
+                {/* AI Analytics */}
+                <Link 
+                  href="/ai-powered-link-analytics"
+                  className="group relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border border-purple-200/50 dark:border-purple-700/50"
+                >
+                  <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl blur-2xl opacity-0 group-hover:opacity-20 transition duration-1000"></div>
+                  <div className="relative">
+                    <div className="flex items-center mb-6">
+                      <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center text-white text-2xl mr-4 group-hover:scale-110 transition-transform">
+                        📊
+                      </div>
+                      <div>
+                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                          AI-Powered Analytics
+                        </h3>
+                        <div className="inline-block px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-full text-sm font-medium mt-2">
+                          Advanced AI
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 dark:text-gray-300 text-lg mb-6 leading-relaxed">
+                      Advanced <strong>AI-powered link analytics</strong> with predictive insights, automated optimization, 
+                      and intelligent reporting. Get 94% accurate predictions.
+                    </p>
+                    <div className="flex items-center text-purple-600 dark:text-purple-400 font-semibold group-hover:gap-2 transition-all">
+                      Explore AI Features <span className="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+
+              {/* Additional Solutions Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Link 
+                  href="/context-aware-link-management"
+                  className="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 border border-gray-200/50 dark:border-gray-700/50"
+                >
+                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform">🎯</div>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    Context-Aware Management
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                    Intelligent link behavior based on user context and preferences
+                  </p>
+                </Link>
+
+                <Link 
+                  href="/qr-code-link-generator"
+                  className="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 border border-gray-200/50 dark:border-gray-700/50"
+                >
+                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform">📱</div>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                    Smart QR Generator
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                    Create branded QR codes with advanced analytics and tracking
+                  </p>
+                </Link>
+
+                <Link 
+                  href="/ephemeral-link-creator"
+                  className="group bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 border border-gray-200/50 dark:border-gray-700/50"
+                >
+                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform">⏰</div>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                    Ephemeral Links
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                    Time-limited links perfect for campaigns and exclusive content
+                  </p>
+                </Link>
+              </div>
+
+              {/* View All Solutions CTA */}
+              <div className="text-center mt-12">
+                <Link
+                  href="/features"
+                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-2xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
+                >
+                  <span className="mr-2">✨</span>
+                  Explore All Solutions
+                  <span className="ml-2">→</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* Features Section - SEO Optimized */}
           <section className="py-20">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-                Why Choose Universal Link?
+                Why Choose Universal Link Platform?
               </h2>
-              <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                Everything you need to create, manage, and optimize your links with intelligence and style.
+              <p className="text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto">
+                The complete smart link ecosystem with AI-powered intelligence, 
+                advanced analytics, and seamless integrations.
               </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
                 {
                   icon: '🎨',
@@ -386,32 +493,32 @@ export default function Home() {
                 },
                 {
                   icon: '🤖',
-                  title: 'AI-Powered',
-                  description: 'Smart suggestions and insights powered by artificial intelligence',
+                  title: 'AI Context Detection',
+                  description: 'Automatically detects content and suggests intelligent micro-expansions for enhanced user engagement',
                   gradient: 'from-blue-500 to-cyan-500'
                 },
                 {
                   icon: '📊',
-                  title: 'Advanced Analytics',
-                  description: 'Real-time tracking with beautiful charts and detailed metrics',
+                  title: 'Smart URL Tracking',
+                  description: 'Real-time analytics dashboard with click tracking, conversion metrics, and performance insights',
                   gradient: 'from-purple-500 to-pink-500'
                 },
                 {
-                  icon: '🌍',
-                  title: 'Global Ready',
-                  description: 'Multi-language support with cultural adaptations',
+                  icon: '🔗',
+                  title: 'Dynamic Link Builder',
+                  description: 'Create context-aware links that adapt behavior based on device, location, and user preferences',
                   gradient: 'from-green-500 to-emerald-500'
                 },
                 {
                   icon: '⚡',
-                  title: 'Lightning Fast',
-                  description: 'Optimized for speed with instant redirects and caching',
+                  title: 'Ephemeral Link Creator',
+                  description: 'Generate time-limited links for campaigns, events, and exclusive content distribution',
                   gradient: 'from-yellow-500 to-orange-500'
                 },
                 {
-                  icon: '🔧',
-                  title: 'Extensible',
-                  description: 'Plug-and-play expansions for endless customization',
+                  icon: '🎯',
+                  title: 'Micro Campaign Builder',
+                  description: 'Launch targeted campaigns with UTM tracking and audience segmentation capabilities',
                   gradient: 'from-indigo-500 to-purple-500'
                 }
               ].map((feature, index) => (
@@ -438,6 +545,122 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Customer Success Stories */}
+          <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-800 dark:to-blue-900/20">
+            <div className="max-w-7xl mx-auto px-6">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                  Success Stories from Smart Link Users
+                </h2>
+                <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                  See how businesses use our AI-powered solutions to drive growth and engagement
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                {/* E-commerce Success */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                  <div className="text-4xl mb-4">🛒</div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                    E-commerce Growth
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    "Using the <Link href="/dynamic-link-builder" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline">dynamic link builder</Link>, 
+                    we increased mobile conversions by 45% through context-aware redirects."
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                      S
+                    </div>
+                    <div>
+                      <div className="font-semibold text-gray-900 dark:text-white">Sarah Johnson</div>
+                      <div className="text-gray-500 dark:text-gray-400 text-sm">Marketing Director, ShopFlow</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Analytics Success */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                  <div className="text-4xl mb-4">📊</div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                    Data-Driven Results
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    "The <Link href="/ai-powered-link-analytics" className="text-purple-600 dark:text-purple-400 font-semibold hover:underline">AI-powered analytics</Link> 
+                    helped us identify peak engagement times and optimize our campaign timing."
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                      M
+                    </div>
+                    <div>
+                      <div className="font-semibold text-gray-900 dark:text-white">Michael Chen</div>
+                      <div className="text-gray-500 dark:text-gray-400 text-sm">Analytics Manager, GrowthTech</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Campaign Success */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                  <div className="text-4xl mb-4">🚀</div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                    Campaign Excellence
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    "Our <Link href="/micro-campaign-link-builder" className="text-green-600 dark:text-green-400 font-semibold hover:underline">micro-campaigns</Link> 
+                    now have 60% higher engagement thanks to the smart link automation."
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                      E
+                    </div>
+                    <div>
+                      <div className="font-semibold text-gray-900 dark:text-white">Emily Rodriguez</div>
+                      <div className="text-gray-500 dark:text-gray-400 text-sm">Digital Strategist, Creative Agency</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Industry Solutions */}
+              <div className="text-center mb-12">
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
+                  Industry-Specific Solutions
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <Link 
+                    href="/branded-short-link-platform"
+                    className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
+                  >
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🏢</div>
+                    <div className="font-semibold text-gray-900 dark:text-white text-sm">Enterprise</div>
+                  </Link>
+                  <Link 
+                    href="/qr-code-link-generator"
+                    className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
+                  >
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🍕</div>
+                    <div className="font-semibold text-gray-900 dark:text-white text-sm">Restaurants</div>
+                  </Link>
+                  <Link 
+                    href="/ephemeral-link-creator"
+                    className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
+                  >
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🎪</div>
+                    <div className="font-semibold text-gray-900 dark:text-white text-sm">Events</div>
+                  </Link>
+                  <Link 
+                    href="/context-aware-link-management"
+                    className="p-4 bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
+                  >
+                    <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">📚</div>
+                    <div className="font-semibold text-gray-900 dark:text-white text-sm">Education</div>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* CTA Section */}
           <section className="py-20 text-center">
             <div className="relative group max-w-5xl mx-auto">
@@ -447,23 +670,45 @@ export default function Home() {
                   Ready to Transform Your Links?
                 </h2>
                 <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-                  Join thousands of creators and businesses who are already using Universal Link 
-                  to create smarter, more engaging experiences.
+                  Join thousands of creators and businesses using our <strong>smart link platform</strong> 
+                  to create more engaging experiences with AI-powered intelligence.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <button className="group px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                  <Link
+                    href="/create"
+                    className="group px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 hover:scale-105"
+                  >
                     <span className="flex items-center justify-center gap-2">
                       <span>🚀</span>
-                      <span>Get Started Free</span>
+                      <span>Start Building Smart Links</span>
                       <span className="group-hover:translate-x-1 transition-transform">→</span>
                     </span>
-                  </button>
+                  </Link>
                   <Link 
                     href="/dashboard"
                     className="px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-2xl font-bold text-lg hover:border-gray-400 dark:hover:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
                   >
                     <span>📊</span>
-                    <span>View Dashboard</span>
+                    <span>View Analytics</span>
+                  </Link>
+                </div>
+
+                {/* Popular Solutions Links */}
+                <div className="flex flex-wrap justify-center gap-4 text-sm">
+                  <Link href="/dynamic-link-builder" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+                    Dynamic Link Builder
+                  </Link>
+                  <span className="text-gray-400">•</span>
+                  <Link href="/ai-powered-link-analytics" className="text-purple-600 dark:text-purple-400 hover:underline font-medium">
+                    AI Analytics
+                  </Link>
+                  <span className="text-gray-400">•</span>
+                  <Link href="/qr-code-link-generator" className="text-green-600 dark:text-green-400 hover:underline font-medium">
+                    QR Generator
+                  </Link>
+                  <span className="text-gray-400">•</span>
+                  <Link href="/blog" className="text-orange-600 dark:text-orange-400 hover:underline font-medium">
+                    Learn More
                   </Link>
                 </div>
               </div>
@@ -474,15 +719,162 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <div className="text-center">
-            <p className="text-gray-600 dark:text-gray-400">
-              &copy; 2025 Universal Link Platform. Made with ❤️ for smart creators.
-            </p>
-            <div className="mt-4 flex justify-center gap-6">
-              <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Privacy</a>
-              <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Terms</a>
-              <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Contact</a>
+        <div className="max-w-7xl mx-auto px-6 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            {/* Brand Section */}
+            <div className="lg:col-span-1">
+              <Link href="/" className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">UL</span>
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-gray-900 dark:text-white">Universal Link</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Smart Links Platform</div>
+                </div>
+              </Link>
+              <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                Transform any URL into an intelligent, AI-powered smart link with advanced analytics and context-aware behavior.
+              </p>
+              <div className="flex space-x-4">
+                <a href="#" className="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                  <span className="sr-only">Twitter</span>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6.29 18.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0020 3.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.073 4.073 0 01.8 7.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 010 16.407a11.616 11.616 0 006.29 1.84"></path>
+                  </svg>
+                </a>
+                <a href="#" className="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                  <span className="sr-only">GitHub</span>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clipRule="evenodd"></path>
+                  </svg>
+                </a>
+                <a href="#" className="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                  <span className="sr-only">LinkedIn</span>
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clipRule="evenodd"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            {/* AI Solutions */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                AI Solutions
+              </h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link href="/dynamic-link-builder" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm">
+                    Dynamic Link Builder
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ai-powered-link-analytics" className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm">
+                    AI-Powered Analytics
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/context-aware-link-management" className="text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors text-sm">
+                    Context-Aware Management
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ai-context-detection-links" className="text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-colors text-sm">
+                    AI Context Detection
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Platform Features */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                Platform
+              </h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link href="/smart-url-tracking-tool" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm">
+                    Smart URL Tracking
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/branded-short-link-platform" className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors text-sm">
+                    Branded Platform
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/qr-code-link-generator" className="text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors text-sm">
+                    QR Code Generator
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ephemeral-link-creator" className="text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-colors text-sm">
+                    Ephemeral Links
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/micro-campaign-link-builder" className="text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors text-sm">
+                    Campaign Builder
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Resources */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                Resources
+              </h3>
+              <ul className="space-y-3">
+                <li>
+                  <Link href="/blog" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm">
+                    Blog & Insights
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/docs" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm">
+                    Documentation
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/pricing" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm">
+                    Pricing
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/features" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm">
+                    All Features
+                  </Link>
+                </li>
+                <li>
+                  <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm">
+                    API Reference
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Section */}
+          <div className="border-t border-gray-200 dark:border-gray-700 pt-8">
+            <div className="flex flex-col md:flex-row justify-between items-center">
+              <p className="text-gray-600 dark:text-gray-400 text-sm">
+                &copy; 2025 Universal Link Platform. Made with ❤️ for smart creators worldwide.
+              </p>
+              <div className="mt-4 md:mt-0 flex space-x-6">
+                <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors text-sm">
+                  Privacy Policy
+                </a>
+                <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors text-sm">
+                  Terms of Service
+                </a>
+                <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors text-sm">
+                  Contact Support
+                </a>
+                <a href="#" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors text-sm">
+                  Status
+                </a>
+              </div>
             </div>
           </div>
         </div>

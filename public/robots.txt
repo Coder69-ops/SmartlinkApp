@@ -1,0 +1,79 @@
+User-agent: *
+Allow: /
+
+# Allow crawling of all important pages
+Allow: /dashboard
+Allow: /create
+Allow: /analytics
+Allow: /features
+Allow: /pricing
+Allow: /blog/
+Allow: /docs/
+Allow: /dynamic-link-builder
+Allow: /ai-powered-link-analytics
+Allow: /context-aware-link-management
+Allow: /smart-url-tracking-tool
+Allow: /branded-short-link-platform
+Allow: /qr-code-link-generator
+Allow: /ephemeral-link-creator
+Allow: /micro-campaign-link-builder
+Allow: /ai-context-detection-links
+
+# Disallow admin and private areas
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /private/
+Disallow: /.well-known/
+
+# Disallow dynamic redirect pages from indexing (but allow crawling for functionality)
+Disallow: /r/
+Allow: /r/*/analytics
+
+# Allow important assets
+Allow: /favicon.ico
+Allow: /robots.txt
+Allow: /sitemap.xml
+Allow: /og-image.png
+Allow: /*.css
+Allow: /*.js
+
+# Crawl delay for respectful crawling
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://universallink.ai/sitemap.xml
+
+# Additional sitemaps for different content types
+Sitemap: https://universallink.ai/blog-sitemap.xml
+Sitemap: https://universallink.ai/pages-sitemap.xml
+
+# Specific instructions for major search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot  
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+# Block harmful bots
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
